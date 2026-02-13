@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Princess 💖</title>
+
+<style>
+body{
+    margin:0;
+    overflow:hidden;
+    font-family:Arial, sans-serif;
+    background:linear-gradient(135deg,#ff4d6d,#ff9ecf);
+}
+
+.slider{
+    display:flex;
+    width:500%;
+    height:100vh;
+    transition:transform 0.6s ease-in-out;
+}
+
+.slide{
+    width:100vw;
+    height:100vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    color:white;
+    padding:20px;
+}
+
+h1{
+    font-size:26px;
+    margin-bottom:30px;
+}
+
+button{
+    padding:12px 25px;
+    font-size:18px;
+    border:none;
+    border-radius:25px;
+    margin:10px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.yes{
+    background:white;
+    color:#ff4d6d;
+}
+
+.no{
+    background:black;
+    color:white;
+    position:relative;
+}
+
+button:hover{
+    transform:scale(1.1);
+}
+
+.heart{
+    position:absolute;
+    font-size:20px;
+    animation:floatUp 3s linear infinite;
+}
+
+@keyframes floatUp{
+    0%{transform:translateY(0); opacity:1;}
+    100%{transform:translateY(-200px); opacity:0;}
+}
+</style>
+</head>
+
+<body>
+
+<div class="slider" id="slider">
+
+<div class="slide">
+    <h1>Do you love me? 🥺💖</h1>
+    <button class="yes" onclick="nextSlide()">YES 😘</button>
+    <button class="no" onmouseover="move(this)">NO 😏</button>
+</div>
+
+<div class="slide">
+    <h1>Will you stay with me forever? ✨</h1>
+    <button class="yes" onclick="nextSlide()">YES 💕</button>
+    <button class="no" onmouseover="move(this)">NO 😈</button>
+</div>
+
+<div class="slide">
+    <h1>Are you ready for unlimited cuddles? 😌</h1>
+    <button class="yes" onclick="nextSlide()">YES 🥰</button>
+    <button class="no" onmouseover="move(this)">NO 😏</button>
+</div>
+
+<div class="slide">
+    <h1>Will you be my Valentine? 💍💘</h1>
+    <button class="yes" onclick="nextSlide()">YES MY JAANU 💖</button>
+    <button class="no" onmouseover="move(this)">NO 😈</button>
+</div>
+
+<div class="slide">
+    <h1>You and me.</h1>
+    <h1>Forever. 💖</h1>
+    <h2>No refunds 😌❤️</h2>
+    <h2>One day we’ll smile at how this started.</h2>
+    <h1 style="margin-top:30px;">
+    Congratulations my princess 💍 Lifetime contract signed.
+    </h1>
+</div>
+
+</div>
+
+<script>
+let current = 0;
+
+function nextSlide(){
+    current++;
+    document.getElementById("slider").style.transform =
+        "translateX(-" + current*100 + "vw)";
+    popHearts();
+}
+
+function move(btn){
+    btn.style.position="absolute";
+    btn.style.left=Math.random()*80+"%";
+    btn.style.top=Math.random()*80+"%";
+}
+
+function popHearts(){
+    for(let i=0;i<6;i++){
+        const heart=document.createElement("div");
+        heart.classList.add("heart");
+        heart.innerHTML="💖";
+        heart.style.left=Math.random()*100+"vw";
+        heart.style.top="80vh";
+        document.body.appendChild(heart);
+        setTimeout(()=>heart.remove(),3000);
+    }
+}
+</script>
+
+</body>
+</html>
